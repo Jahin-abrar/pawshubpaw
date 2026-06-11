@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawSHub | Handpicked Pet Deals & Product Savings</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover the best curated deals, reviews, and high-quality product recommendations for cats and dogs. Save big on scratchers, grooming, toys, and feeding.">
+  <meta name="keywords" content="dog deals, cat toys, cheap pet supplies, pet grooming discount, discount pet scratchers, pet feeding review, pinterest pet finds">
+  <meta name="author" content="PawSHub">
+
+  <!-- Open Graph / Pinterest Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PawSHub | Premium Pet Product Deals & Curated Reviews">
+  <meta property="og:description" content="Discover the best, highly-rated pet products to keep your furry friends happy without overspending. Handpicked weekly reviews and pricing updates.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta property="og:url" content="https://your-affiliate-link.com">
+  <meta name="pinterest-rich-pin" content="true">
+  <link rel="icon" type="image/png" href="/logo.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind config for Natural Tones Design Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: {
+              50: '#FDFCF7',     // soft cream
+              100: '#F5EFE1',    // deep cream accent
+              200: '#EAE1D0',    // soft beige
+              300: '#DECFAF',
+              400: '#D2BE90',
+              500: '#D97706',    // primary terracotta
+              600: '#B45309',    // primary-hover dark terracotta
+              700: '#92400E',
+              800: '#78350F',
+              900: '#451A03',
+            },
+            teal: {
+              50: '#F4F6F4',     // very soft sage
+              100: '#E6EAE5',    // light sage border
+              200: '#CAD5CA',
+              500: '#5A6B5D',    // primary sage
+              600: '#4A584D',    // darker sage hover
+              700: '#3D493F',
+            },
+            slate: {
+              50: '#F8F7F4',     // warm light ivory
+              100: '#F1EFE9',    // warm grey border
+              200: '#E5E2D9',
+              800: '#383633',
+              900: '#2D2A26',    // primary ink black
+              950: '#1C1A18',
+            },
+            brand: {
+              50: '#FDFCF7',
+              100: '#F5EFE1',
+              500: '#D97706',
+              600: '#B45309',
+              700: '#92400E',
+            },
+            accent: {
+              500: '#5A6B5D',
+              600: '#4A584D',
+            },
+            neutral: {
+              900: '#2D2A26',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            display: ['Cormorant Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- External style.css -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-orange-50/20 text-slate-700 selection:bg-orange-200 antialiased">
+
+  <!-- Legal Affiliate Disclosure Banner
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 text-center border-b border-slate-800 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+      <span class="font-semibold text-orange-400">🐾 Affiliate Disclosure:</span>
+      <span>We receive a micro commission on purchases made via our handpicked links at no additional cost to you. <a href="#disclosure" class="underline text-orange-200 hover:text-white transition">Learn more</a></span>
+    </div>
+  </div> -->
+
+  <!-- Sticky Navigation Bar -->
+  <nav id="navbar" class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-100 py-5 transition-all duration-300 ease-in-out z-40 navbar-scrolled">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-12">
+        
+        <!-- Logo -->
+        <a id="nav-logo" href="#" class="flex items-center gap-2 group">
+          <div class="w-20 h-20 flex items-center justify-center animate-pulse">
+        <img
+            src="images/logo.png"
+            alt="Cat Paw"
+            class="w-25 h-25 object-contain"
+        />
+    </div>
+          <!-- <span class="font-display font-extrabold text-2xl tracking-tight text-slate-900">
+            Paw<span class="text-orange-500">Savings</span>Hub
+          </span> -->
+        </a>
+
+        <!-- Desktop Navigation Actions -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a id="link-home" href="#" class="font-medium text-slate-800 hover:text-orange-500 transition duration-200">Home</a>
+          <a id="link-categories" href="#categories" class="font-medium text-slate-600 hover:text-orange-500 transition duration-200">Categories</a>
+          <a id="link-featured" href="#featured" class="font-medium text-slate-600 hover:text-orange-500 transition duration-200">Featured Products</a>
+          <a id="link-benefits" href="#benefits" class="font-medium text-slate-600 hover:text-orange-500 transition duration-200">Why Trust Us</a>
+          <a id="link-about" href="#about" class="font-medium text-slate-600 hover:text-orange-500 transition duration-200">About</a>
+        </div>
+
+        <div class="hidden md:flex items-center">
+          <a id="cta-nav" href="#featured" class="btn-glow px-5 py-2.5 bg-orange-500 text-white rounded-full font-semibold text-sm shadow-md hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/20 transition duration-300">
+            Explore Deals
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="flex items-center md:hidden">
+          <button id="mobile-menu-btn" class="text-slate-700 hover:text-orange-500 hover:bg-slate-50 p-2 rounded-lg focus:outline-none transition" aria-label="Toggle menu">
+            <!-- Icon Open -->
+            <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <!-- Icon Close -->
+            <svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 flex-col px-4 py-4 space-y-3 shadow-lg rounded-b-2xl absolute left-0 right-0 z-30 transition-all duration-300">
+      <a id="mobile-link-home" href="#" class="font-medium text-slate-800 py-2 px-3 hover:bg-orange-50 hover:text-orange-500 rounded-lg transition duration-200">Home</a>
+      <a id="mobile-link-categories" href="#categories" class="font-medium text-slate-600 py-2 px-3 hover:bg-orange-50 hover:text-orange-500 rounded-lg transition duration-200">Categories</a>
+      <a id="mobile-link-featured" href="#featured" class="font-medium text-slate-600 py-2 px-3 hover:bg-orange-50 hover:text-orange-500 rounded-lg transition duration-200">Featured Products</a>
+      <a id="mobile-link-benefits" href="#benefits" class="font-medium text-slate-600 py-2 px-3 hover:bg-orange-50 hover:text-orange-500 rounded-lg transition duration-200">Why Trust Us</a>
+      <a id="mobile-link-about" href="#about" class="font-medium text-slate-600 py-2 px-3 hover:bg-orange-50 hover:text-orange-500 rounded-lg transition duration-200">About</a>
+      <a id="mobile-cta-nav" href="#featured" class="w-full text-center py-3 bg-orange-500 text-white rounded-xl font-bold hover:bg-orange-600 transition">Explore Products</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32 bg-gradient-to-b from-white via-orange-50/10 to-orange-100/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Text Block -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+          <div class="flex items-center gap-4">
+
+
+    <!-- Logo and slogan -->
+
+
+    <div class="w-40 h-40 flex items-center justify-center animate-pulse">
+        <img
+            src="images/logo.png"
+            alt="Cat Paw"
+            class="w-40 h-40 object-contain"
+        />
+    </div>
+
+    <!-- Brand Text -->
+    <div class="flex flex-col leading-tight">
+        <span class="text-4xl font-bold">
+            <span class="text-orange-500">PawS</span>Hub
+        </span>
+
+        <span class="text-x text-gray-500 tracking-wide">
+            Smart Savings for Happy Pets
+        </span>
+    </div>
+</div>
+          
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-none tracking-tight">
+            Discover the Best <br class="hidden sm:inline">
+            <span class="text-orange-500">Pet Products</span> for <br class="hidden sm:inline">
+            Happy, Healthy Pets
+          </h1>
+          
+          <p class="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0">
+            Stop overpaying on cheap, breaking pet gear! We track major pet retailers weekly to secure budget-friendly, highly recommended solutions for your loyal companions.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a id="cta-hero-primary" href="#categories" class="btn-glow w-full sm:w-auto px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white rounded-full font-bold shadow-lg shadow-orange-500/20 text-center transition">
+              Explore Categories
+            </a>
+            <a id="cta-hero-secondary" href="#featured" class="w-full sm:w-auto px-8 py-4 bg-white border border-slate-200 hover:border-orange-500 hover:text-orange-500 text-slate-700 rounded-full font-semibold text-center transition">
+              View Latest Deals
+            </a>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div class="pt-8 border-t border-slate-200/60 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+            <div>
+              <p class="font-display font-extrabold text-2xl text-slate-900">4.9★</p>
+              <p class="text-xs text-slate-500 font-medium">User Satisfaction</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-slate-900">120+</p>
+              <p class="text-xs text-slate-500 font-medium">Curated Items</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-slate-900">Save 40%</p>
+              <p class="text-xs text-slate-500 font-medium">Average Savings</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Board (Pinterest layout mockup) -->
+        <div class="lg:col-span-6 relative">
+          <div class="absolute inset-0 bg-gradient-to-r from-orange-400 to-pink-500 rounded-full filter blur-3xl opacity-10 -z-10"></div>
+          
+          <!-- Floating Pinterest Card Layout Grid -->
+          <div class="grid grid-cols-2 gap-4 max-w-md sm:max-w-lg mx-auto transform rotate-2 hover:rotate-0 transition duration-700">
+            
+            <div class="space-y-4">
+              <!-- Pin Card 1 -->
+              <div class="bg-white p-3 rounded-2xl shadow-xl shadow-slate-100 border border-slate-100">
+                <img class="w-full h-44 object-cover rounded-xl" src="images/pettoys04.jpg" alt="Dog on cozy bed">
+                <div class="mt-3">
+                  <span class="text-[10px] bg-red-100 text-green-700 px-2 py-0.5 rounded-full font-bold">SAVE -23%</span>
+                  <h4 class="font-display font-bold text-slate-900 text-sm mt-1">Warming Cozy Soft Dog Round Bed</h4>
+                </div>
+              </div>
+              
+              <!-- Pin Card 2 -->
+              <div class="bg-white p-3 rounded-2xl shadow-xl shadow-slate-100 border border-slate-100">
+                <img class="w-full h-56 object-cover rounded-xl" src="images/catscratchers01.jpg" alt="Cat on scratching post">
+                <div class="mt-3">
+                  <span class="text-[10px] bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full font-bold">BEST VALUE</span>
+                  <h4 class="font-display font-bold text-slate-900 text-sm mt-1">Sisal Rope Scratcher</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4 pt-8">
+              <!-- Pin Card 3 -->
+              <div class="bg-white p-3 rounded-2xl shadow-xl shadow-slate-100 border border-slate-100">
+                <img class="w-full h-52 object-cover rounded-xl" src="images/pettoys02.jpg" alt="Interactive pet toys">
+                <div class="mt-3">
+                  <span class="text-[10px] bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-bold">TRENDING</span>
+                  <h4 class="font-display font-bold text-slate-900 text-sm mt-1">Extra Large Dog Bed</h4>
+                </div>
+              </div>
+
+              <!-- Pin Card 4 -->
+              <div class="bg-white p-3 rounded-2xl shadow-xl shadow-slate-100 border border-slate-100">
+                <img class="w-full h-40 object-cover rounded-xl" src="images/petfeeding03.jpg" alt="Dog grooming brush">
+                <div class="mt-3">
+                  <span class="text-[10px] bg-teal-100 text-green-700 px-2 py-0.5 rounded-full font-bold">SAVE 15%</span>
+                  <h4 class="font-display font-bold text-slate-900 text-sm mt-1">Automatic Cat Feeder 2 Cats</h4>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Board Section -->
+  <section id="categories" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal-element">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          Curated Saving <span class="text-orange-500">Categories</span>
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-orange-400 to-pink-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-slate-600 mt-4 text-base">
+          Find your pet's perfect product inside our five designated premium care structures. We scour pricing maps to ensure only leading affiliate savings.
+        </p>
+      </div>
+
+      <!-- Category Grid (5 cards) -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+
+        <!-- Cat Scratchers -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container h-48 bg-slate-100">
+              <span class="deal-badge">Cat Post</span>
+              <img class="w-full h-full object-cover pin-img-hover" src="images/catscratchers02.jpg" alt="Wooden Sisal Cat Scratcher">
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-bold text-slate-900 text-lg">Cat Scratchers</h3>
+              <p class="text-sm text-slate-600 mt-2">Durable rope, modern furniture post scratchers, and vertical carpets with catnip.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a id="btn-cat-scratchers" href="products/cat-scratchers/index.html" class="w-full inline-block text-center py-2.5 bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white font-semibold text-xs rounded-lg border border-orange-100 hover:border-orange-600 transition">
+              View Products
+            </a>
+          </div>
+        </div>
+
+        <!-- Dog Grooming -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container h-48 bg-slate-100">
+              <span class="deal-badge">Grooming</span>
+              <img class="w-full h-full object-cover pin-img-hover" src="images/doggrooming02.jpg" alt="Caring Dog being groomed">
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-bold text-slate-900 text-lg">Dog Grooming</h3>
+              <p class="text-sm text-slate-600 mt-2">Dematting combs, expert brushes, pet safe shampoos, and premium nail trimmers.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a id="btn-dog-grooming" href="products/dog-grooming/index.html" class="w-full inline-block text-center py-2.5 bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white font-semibold text-xs rounded-lg border border-orange-100 hover:border-orange-600 transition">
+              View Products
+            </a>
+          </div>
+        </div>
+
+        <!-- Pet Toys -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container h-48 bg-slate-100">
+              <span class="deal-badge">Toys</span>
+              <img class="w-full h-full object-cover pin-img-hover" src="images/pettoys04.jpg" alt="Dog chewing bright pet toy">
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-bold text-slate-900 text-lg">Pet Toys</h3>
+              <p class="text-sm text-slate-600 mt-2">Bouncers, chew bundles, interactive smart lasers, and puzzles that increase mental focus.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a id="btn-pet-toys" href="products/pet-toys/index.html" class="w-full inline-block text-center py-2.5 bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white font-semibold text-xs rounded-lg border border-orange-100 hover:border-orange-600 transition">
+              View Products
+            </a>
+          </div>
+        </div>
+
+        <!-- Pet Feeding -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container h-48 bg-slate-100">
+              <span class="deal-badge">Feeding</span>
+              <img class="w-full h-full object-cover pin-img-hover" src="images/petfeeding02.jpg" alt="Sleek ceramic pet feeder">
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-bold text-slate-900 text-lg">Pet Feeding</h3>
+              <p class="text-sm text-slate-600 mt-2">Elevated bowls, filtered water fountains, smart automatic dispensers, and slow-feed boards.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a id="btn-pet-feeding" href="products/pet-feeding/index.html" class="w-full inline-block text-center py-2.5 bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white font-semibold text-xs rounded-lg border border-orange-100 hover:border-orange-600 transition">
+              View Products
+            </a>
+          </div>
+        </div>
+
+        <!-- Pet Health & Comfort -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container h-48 bg-slate-100">
+              <span class="deal-badge">Comfort</span>
+              <img class="w-full h-full object-cover pin-img-hover" src="images/pethealth01.jpg" alt="Relaxed dog sleeping cozy">
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-bold text-slate-900 text-lg">Health & Comfort</h3>
+              <p class="text-sm text-slate-600 mt-2">Orthopedic foam cushions, supportive blankets, and physical warmth car seats.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a id="btn-pet-health" href="products/pet-health-comfort/index.html" class="w-full inline-block text-center py-2.5 bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white font-semibold text-xs rounded-lg border border-orange-100 hover:border-orange-600 transition">
+              View Products
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section id="featured" class="py-20 bg-orange-50/30 border-t border-b border-orange-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal-element">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          This Week's <span class="text-orange-500">Super Savings</span> Pins
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-orange-400 to-pink-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-slate-600 mt-4 text-base">
+          Highly rated by 10,000+ owners. Checked daily to guarantee maximum discount margins.
+        </p>
+      </div>
+
+      <!-- Featured Pins Grid (Pinterest inspired) -->
+      <div class="pinterest-grid">
+
+        <!-- Product 1 -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container">
+              <!-- <span class="deal-badge">SAVE 40%</span> -->
+              <div class="rating-badge">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                4.5
+              </div>
+              <img class="w-full h-64 object-cover pin-img-hover" src="images/catscratchers01.jpg" alt="Scratching Post">
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-bold text-orange-500 uppercase tracking-widest font-display">Cat Scratchers</p>
+              <h3 class="font-display font-extrabold text-slate-900 text-xl mt-1 leading-snug">Where Scratching Meets Sweet Dreams</h3>
+              <p class="text-sm text-slate-600 mt-2">A spacious cat lounger that satisfies natural scratching instincts while providing the perfect spot to relax.</p>
+              
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="product-price font-display font-black text-2xl text-slate-900">$39.99</span>
+                  <!-- <span class="text-xs text-slate-400 line-through">$39.99</span> -->
+                </div>
+                <span class="text-[11px] font-semibold text-teal-600 bg-teal-50 px-2 py-1 rounded">Vetted Prime Find</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a id="btn-deal-1" href="https://amzn.to/3QpTWUL" target="_blank" rel="noopener noreferrer" class="btn-glow w-full flex items-center justify-center gap-2 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-200">
+              Check Latest Price
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container">
+              <!-- <span class="deal-badge">SAVE 30%</span> -->
+              <div class="rating-badge">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                4.5
+              </div>
+              <img class="w-full h-64 object-cover pin-img-hover" src="images/doggrooming01.jpg" alt="Dog grooming groomer">
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-bold text-orange-500 uppercase tracking-widest font-display">Dog Grooming</p>
+              <h3 class="font-display font-extrabold text-slate-900 text-xl mt-1 leading-snug">Tangle-Free Fur, Happier Days</h3>
+              <p class="text-sm text-slate-600 mt-2">Gently remove stubborn mats, tangles, and loose fur without hurting your dog's skin. Enjoy a softer, healthier coat and more cuddle time with your best friend.</p>
+              
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="product-price font-display font-black text-2xl text-slate-900">$52.99</span>
+                  <!-- <span class="text-xs text-slate-400 line-through">$19.99</span> -->
+                </div>
+                <span class="text-[11px] font-semibold text-teal-600 bg-teal-50 px-2 py-1 rounded">Pinterest Best Seller</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a id="btn-deal-2" href="https://amzn.to/3RHFZlz" target="_blank" rel="noopener noreferrer" class="btn-glow w-full flex items-center justify-center gap-2 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-200">
+              Check Latest Price
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container">
+              <!-- <span class="deal-badge">SAVE 25%</span> -->
+              <div class="rating-badge">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                4.5
+              </div>
+              <img class="w-full h-64 object-cover pin-img-hover" src="images/pettoys02.jpg" alt="Tough dog chew ropes">
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-bold text-orange-500 uppercase tracking-widest font-display">Pet Toys</p>
+              <h3 class="font-display font-extrabold text-slate-900 text-xl mt-1 leading-snug">A Cozy Bed for Sweet Dreams</h3>
+              <p class="text-sm text-slate-600 mt-2">Treat your furry companion to a cozy, supportive place to rest. With cooling memory foam and a soft sofa-style design, every nap feels like a warm hug after a long day of play.</p>
+              
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="product-price font-display font-black text-2xl text-slate-900">$44.99</span>
+                  <!-- <span class="text-xs text-slate-400 line-through">$14.99</span> -->
+                </div>
+                <span class="text-[11px] font-semibold text-teal-600 bg-teal-50 px-2 py-1 rounded">Super Value Pack</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a id="btn-deal-3" href="https://amzn.to/4dUc81J" target="_blank" rel="noopener noreferrer" class="btn-glow w-full flex items-center justify-center gap-2 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-200">
+              Check Latest Price
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container">
+              <span class="deal-badge">SAVE 15%</span>
+              <div class="rating-badge">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                4.4
+              </div>
+              <img class="w-full h-64 object-cover pin-img-hover" src="images/petfeeding03.jpg" alt="Ceramic automatic pet dish">
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-bold text-orange-500 uppercase tracking-widest font-display">Pet Feeding</p>
+              <h3 class="font-display font-extrabold text-slate-900 text-xl mt-1 leading-snug">Smart Feeding for Multi-Pet Homes</h3>
+              <p class="text-sm text-slate-600 mt-2">Keep both of your furry companions happy, fed, and cared for with fresh meals delivered on schedule. Smart app control gives you peace of mind wherever you are.</p>
+              
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="product-price font-display font-black text-2xl text-slate-900">$50.99</span>
+                  <span class="text-xs text-slate-400 line-through">$59.99</span>
+                </div>
+                <span class="text-[11px] font-semibold text-teal-600 bg-teal-50 px-2 py-1 rounded">Must-Have Deal</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a id="btn-deal-4" href="https://amzn.to/4ea9HHa" target="_blank" rel="noopener noreferrer" class="btn-glow w-full flex items-center justify-center gap-2 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-200">
+              Check Latest Price
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="pin-card flex flex-col justify-between reveal-element">
+          <div>
+            <div class="pin-img-container">
+              <!-- <span class="deal-badge">SAVE 45%</span> -->
+              <div class="rating-badge">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                4.3
+              </div>
+              <img class="w-full h-64 object-cover pin-img-hover" src="images/pethealth02.jpg" alt="Dog resting comfortable">
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-bold text-orange-500 uppercase tracking-widest font-display">Health & Comfort</p>
+              <h3 class="font-display font-extrabold text-slate-900 text-xl mt-1 leading-snug">Keep Your Pet Cool & Comfortable</h3>
+              <p class="text-sm text-slate-600 mt-2">Help your furry friend stay cool, relaxed, and happy on warm days. This self-cooling mat provides soothing comfort without water, electricity, or hassle—perfect for restful naps and everyday relaxation.</p>
+              
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="product-price font-display font-black text-2xl text-slate-900">$59.99</span>
+                  <!-- <span class="text-xs text-slate-400 line-through">$59.99</span> -->
+                </div>
+                <span class="text-[11px] font-semibold text-teal-600 bg-teal-50 px-2 py-1 rounded">Top Rated Orthopedic</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a id="btn-deal-5" href="https://amzn.to/4awt9wI" target="_blank" rel="noopener noreferrer" class="btn-glow w-full flex items-center justify-center gap-2 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-200">
+              Check Latest Price
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- Benefits / Trust Section -->
+  <section id="benefits" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal-element">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          Why Paw Owners <span class="text-orange-500">Trust Us</span>
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-orange-400 to-pink-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-slate-600 mt-4 text-base">
+          Our editorial team are proud owners ourselves. We put real safety, long-term durability, and actual values first.
+        </p>
+      </div>
+
+      <!-- Carousel/Bento Grid Benefits -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Benefit 1 -->
+        <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 text-center space-y-4 hover:shadow-lg transition duration-300 reveal-element">
+          <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-500 mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5h-1a2 2 0 00-2 2v3a2 2 0 002 2h1m-3 4h1a2 2 0 012 2v1c0 1.1-.9 2-2 2H5a2 2 0 01-2-2v-1a2 2 0 012-2h1m3-4H5a2 2 0 00-2 2v3a2 2 0 002 2h1m2-12V5a2 2 0 012-2h4a2 2 0 012 2v3m-6 4h4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-slate-900 text-lg">Carefully Curated</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            We don't list thousands of random items. We narrow selections down to only the top 5 premium options.
+          </p>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 text-center space-y-4 hover:shadow-lg transition duration-300 reveal-element">
+          <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-500 mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-slate-900 text-lg">Honest Pricing</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            We verify the historical pricing chart of each item to highlight real discount ratios, not fake markups.
+          </p>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 text-center space-y-4 hover:shadow-lg transition duration-300 reveal-element">
+          <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-pink-500 mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="Updated Weekly font-display font-extrabold text-slate-900 text-lg">Updated Weekly</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Stock and coupon codes change fast. We monitor inventory cycles every single Tuesday morning.
+          </p>
+        </div>
+
+        <!-- Benefit 4 -->
+        <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 text-center space-y-4 hover:shadow-lg transition duration-300 reveal-element">
+          <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-500 mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-slate-900 text-lg">10,000+ Happy Tails</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Over ten thousand companion families use our reviews to purchase safe toys and supportive equipment.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        
+        <!-- Left Image Card -->
+        <div class="relative reveal-element">
+          <div class="absolute -top-4 -left-4 w-72 h-72 bg-orange-100 rounded-3xl -z-10"></div>
+          <img class="rounded-3xl shadow-2xl w-full object-cover h-[450px]" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Beautiful happy sitting dog and cat">
+          <div class="absolute bottom-6 right-6 bg-white p-5 rounded-2xl shadow-xl flex items-center gap-3">
+            <span class="w-3 h-3 bg-teal-500 rounded-full animate-ping"></span>
+            <span class="font-display font-bold text-sm text-slate-900">Vetted by Experts</span>
+          </div>
+        </div>
+
+        <!-- Right Content Block -->
+        <div class="space-y-6 reveal-element">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+            About Our Helpful <span class="text-orange-500">Mission</span> At PawSHub
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-base">
+            It is no secret that loving our pets shouldn't require exhausting our bank accounts. Every week, manufacturers release highly generic models with high markups, while small specialized merchants offer incredible deals that get buried.
+          </p>
+          <p class="text-slate-600 leading-relaxed text-base">
+            Our mission is simple: provide structural reviews, compare product sizes, and highlight top affiliate deals so you can provide luxurious care without the markup. We evaluate scratching durability, grooming noise levels, toy elasticity, and orthopedic density.
+          </p>
+          <div class="p-6 bg-orange-50 rounded-2xl border-l-4 border-orange-500">
+            <p class="font-display font-bold text-orange-950 text-sm">"The happiness of a pet lives in small moments — a soft post to scratch, a fresh bowl of running water, and active playtime of pure comfort."</p>
+            <span class="block text-xs font-semibold text-orange-700 mt-2">— Founder of PawSHub</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white relative overflow-hidden">
+    <!-- Visual Circle Accents -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6 reveal-element">
+      <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto text-white shadow-xl shadow-orange-500/30">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+          <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+        </svg>
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl">Get the PawSavings Newsletter</h2>
+      <p class="text-slate-300 max-w-xl mx-auto text-base">
+        Join 15,000+ happy pet owners who receive our premium Tuesday morning coupon drops and vetted discounts directly in their inbox.
+      </p>
+
+      <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3 pt-4">
+        <input class="w-full bg-white/10 text-white border border-slate-700 focus:border-orange-500 rounded-xl px-5 py-4 focus:outline-none placeholder-slate-400 font-medium transition text-sm" type="email" placeholder="Enter your pet parent email..." required>
+        <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg hover:shadow-orange-500/20 transition whitespace-nowrap text-sm">
+          Join Weekly Pack
+        </button>
+      </form>
+      <!-- <p class="text-xs text-slate-500 font-medium select-none">No spam. Only handpicked deals. Unsubscribe anytime </p> -->
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-slate-900">
+        
+        <!-- About Hub Column -->
+        <div class="md:col-span-4 space-y-4">
+          <a href="#" class="flex items-center gap-2">
+            <!-- Logo -->
+        <a id="nav-logo" href="#" class="flex items-center gap-2 group">
+          <div class="w-20 h-20 flex items-center justify-center animate-pulse">
+        <img
+            src="images/logo.png"
+            alt="Cat Paw"
+            class="w-25 h-25 object-contain"
+        />
+    </div>
+          <span class="font-display font-extrabold text-2xl tracking-tight text-white">
+            PawS<span class="text-orange-500">Hub</span>
+          </span>
+        </a>
+            <!-- <span class="font-display font-extrabold text-xl text-white tracking-tight">
+              PawS<span class="text-orange-500">Hub</span>
+            </span> -->
+          </a>
+          <p class="text-xs line-clamp-4 leading-relaxed">
+            PawSHub is a dedicated, fully independent pet review resource built by real owners. We search digital marketplace maps, filter customer feedback logs, and review structural safety to offer direct high-conversion recommended savings.
+          </p>
+        </div>
+
+        <!-- Quick Links Column (5 categories link to products/...) -->
+        <div class="md:col-span-3 space-y-4">
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white">Our Top Collections</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="products/cat-scratchers/index.html" class="hover:text-orange-400 transition">Cat Scratchers</a></li>
+            <li><a href="products/dog-grooming/index.html" class="hover:text-orange-400 transition">Dog Grooming</a></li>
+            <li><a href="products/pet-toys/index.html" class="hover:text-orange-400 transition">Pet Toys</a></li>
+            <li><a href="products/pet-feeding/index.html" class="hover:text-orange-400 transition">Pet Feeding Solutions</a></li>
+            <li><a href="products/pet-health-comfort/index.html" class="hover:text-orange-400 transition">Pet Health & Comfort Bedding</a></li>
+          </ul>
+        </div>
+
+        <!-- Info/Policies Column -->
+        <div class="md:col-span-2 space-y-4">
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white">Care & Policies</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#about" class="hover:text-orange-400 transition">Our Mission</a></li>
+            <li><a href="#benefits" class="hover:text-orange-400 transition">Verification Process</a></li>
+            <li><a href="#disclosure" class="hover:text-orange-400 transition">Affiliate Disclosure</a></li>
+            <li><a href="#privacy" class="hover:text-orange-400 transition">Privacy Policy</a></li>
+            <li><a href="#terms" class="hover:text-orange-400 transition">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact details -->
+        <div class="md:col-span-3 space-y-4">
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white">Have a Deal Suggestion?</h4>
+          <p class="text-xs">Spotted an incredible markdown or want us to curate a custom pet collection?</p>
+          <a href="mailto:cozy@pawsHub.com" class="inline-flex items-center gap-2 text-xs font-semibold text-orange-500 hover:text-orange-400">
+            cozy@pawsHub.com
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom details: disclosure explanation / legal and copyright -->
+      <div id="disclosure" class="py-8 border-b border-slate-900 space-y-3">
+        <h5 class="text-xs font-bold text-slate-200">Pinterest Affiliate & Amazon Associate Disclosure</h5>
+        <p class="text-[10px] leading-relaxed text-slate-500">
+          PawSHub is a participant in the Amazon Services LLC Associates Program, along with other specialized niche pet affiliate networks. This is designed to provide a means for independent sites to earn advertising commissions by promoting and linking to marketplace checkouts. All opinions stated represent verified editorial ratings regarding product structural safety, comfort thresholds, and discount margins. No product manufacturers dictate our final catalog rankings.
+        </p>
+      </div>
+
+      <!-- Copyright metrics -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 gap-4">
+        <span>© 2026 PawSHub. All rights reserved. Made for pet parents with love.</span>
+        <div class="flex gap-4">
+          <a href="#privacy" class="hover:underline">Privacy Policy</a>
+          <a href="#terms" class="hover:underline">Terms of Service</a>
+          <a href="#cookie" class="hover:underline">Cookies</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a id="back-to-top" href="#" class="w-12 h-12 rounded-full bg-orange-500 hover:bg-orange-600 text-white flex items-center justify-center shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 transition duration-300 transform scale-100 hover:scale-105" aria-label="Back to Top">
+    <svg class="w-5 h-5 stroke-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </a>
+
+  <!-- Script.js -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
